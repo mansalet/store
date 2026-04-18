@@ -83,9 +83,7 @@ modalContactForm.addEventListener('submit', (e) => {
 });
 
 // Функция обработки отправки формы
-function handleFormSubmit(form) {
-    // Получение данных формы
-    const formData = new FormData(form);
+async function handleFormSubmit(form) {
     const data = {
         name: form.querySelector('input[type="text"]').value,
         email: form.querySelector('input[type="email"]').value,
@@ -93,24 +91,28 @@ function handleFormSubmit(form) {
         message: form.querySelector('textarea').value
     };
 
-    // Вывод данных в консоль (для демонстрации)
-    console.log('Данные формы:', data);
+    console.log('Данные формы (отправка):', data);
 
-    // Здесь можно добавить отправку данных на сервер
-    // Например, используя fetch API:
-    // fetch('/api/send-message', {
-    //     method: 'POST',
-    //     headers: {
-    //         'Content-Type': 'application/json',
-    //     },
-    //     body: JSON.stringify(data)
-    // })
+    try {
+        const res = await fetch('http://localhost:3000/api/send-message', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
 
-    // Очистка формы
-    form.reset();
+        const json = await res.json().catch(() => ({}));
 
-    // Показание уведомления об успешной отправке
-    showSuccessMessage(form);
+        if (res.ok && json.ok) {
+            showSuccessMessage(form);
+            form.reset();
+        } else {
+            console.error('Ошибка отправки заявки:', json);
+            alert('Ошибка при отправке заявки. Проверьте консоль.');
+        }
+    } catch (err) {
+        console.error('Сетевая ошибка при отправке заявки:', err);
+        alert('Сетевая ошибка при отправке заявки. Сервер может быть не запущен.');
+    }
 }
 
 // Функция для показания сообщения об успехе
@@ -235,4 +237,4 @@ window.addEventListener('resize', () => {
 });
 
 // ===== ИНИЦИАЛИЗАЦИЯ =====
-console.log('WebStudio - Скрипты загружены успешно!');
+console.log('Leadnova - Скрипты загружены успешно!');
