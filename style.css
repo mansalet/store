@@ -375,6 +375,12 @@ section {
     line-height: 1.6;
 }
 
+.portfolio-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
 /* ===== PROCESS/TIMELINE СЕКЦИЯ ===== */
 .timeline {
     position: relative;
@@ -1226,5 +1232,148 @@ section {
 
     .info-item p {
         font-size: 13px;
+    }
+}
+
+/* ===== ПРОЕКТНЫЕ СТРАНИЦЫ ===== */
+.project-detail {
+    padding: 80px 0 60px;
+    background-color: var(--light-color);
+}
+
+.project-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.project-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-bottom: 15px;
+}
+
+.project-subtitle {
+    font-size: 18px;
+    color: var(--text-color);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.project-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.project-info h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 20px;
+}
+
+.project-info h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin: 30px 0 15px;
+}
+
+.project-info ul {
+    list-style: none;
+    padding: 0;
+}
+
+.project-info li {
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.project-info li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+    font-weight: bold;
+}
+
+.tech-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.tech-tag {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.project-gallery h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--dark-color);
+    margin-bottom: 20px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.gallery-item p {
+    padding: 15px;
+    font-size: 14px;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.project-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===== АДАПТИВНОСТЬ ПРОЕКТНЫХ СТРАНИЦ ===== */
+@media (max-width: 768px) {
+    .project-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .project-title {
+        font-size: 28px;
+    }
+
+    .project-subtitle {
+        font-size: 16px;
+    }
+
+    .project-navigation {
+        flex-direction: column;
+        gap: 15px;
     }
 }
