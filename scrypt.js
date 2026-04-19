@@ -1,3 +1,8 @@
+// API endpoint - configured for production
+const API_BASE_URL = window.location.hostname === 'localhost'
+    ? 'http://localhost:3000'
+    : 'https://srv-d7ide79f9bms7383gncg.onrender.com';
+
 // ===== ПЕРЕМЕННЫЕ ЭЛЕМЕНТОВ DOM =====
 const menuToggle = document.getElementById('menuToggle');
 const navMenu = document.getElementById('navMenu');
@@ -85,16 +90,37 @@ modalContactForm.addEventListener('submit', (e) => {
 // Функция обработки отправки формы
 async function handleFormSubmit(form) {
     const data = {
-        name: form.querySelector('input[type="text"]').value,
-        email: form.querySelector('input[type="email"]').value,
-        phone: form.querySelector('input[type="tel"]').value || 'Не указан',
-        message: form.querySelector('textarea').value
+        name: form.querySelector('input[type="text"]').value.trim(),
+        email: form.querySelector('input[type="email"]').value.trim(),
+        phone: form.querySelector('input[type="tel"]').value.trim() || 'Не указан',
+        message: form.querySelector('textarea').value.trim()
     };
 
     console.log('Данные формы (отправка):', data);
 
+    // Basic client-side validation
+    if (!data.name || !data.email || !data.message) {
+        alert('Пожалуйста, заполните все обязательные поля.');
+        return;
+    }
+
+    if (data.name.length < 2) {
+        alert('Имя должно содержать минимум 2 символа.');
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        alert('Пожалуйста, введите корректный email.');
+        return;
+    }
+
+    if (data.message.length < 10) {
+        alert('Сообщение должно содержать минимум 10 символов.');
+        return;
+    }
+
     try {
-        const res = await fetch('http://localhost:3000/api/send-message', {
+        const res = await fetch(`${API_BASE_URL}/api/send-message`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(data)
@@ -107,11 +133,12 @@ async function handleFormSubmit(form) {
             form.reset();
         } else {
             console.error('Ошибка отправки заявки:', json);
-            alert('Ошибка при отправке заявки. Проверьте консоль.');
+            const errorMessage = json.details ? json.details.join('\n') : 'Ошибка при отправке заявки. Проверьте консоль.';
+            alert(errorMessage);
         }
     } catch (err) {
         console.error('Сетевая ошибка при отправке заявки:', err);
-        alert('Сетевая ошибка при отправке заявки. Сервер может быть не запущен.');
+        alert('Сетевая ошибка при отправке заявки. Попробуйте позже.');
     }
 }
 
